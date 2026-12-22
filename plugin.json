@@ -1,0 +1,117 @@
+{
+  "id": "starforge_smart_tab_target",
+  "name": "Smart Tab Targeting",
+  "version": "1.1.0",
+  "author": "StarForge",
+  "category": "combat",
+  "description": "Smart combat Tab targeting: Elite/Boss & Highest-HP priority modes, Focus Target + 3 Assignable Lock-On Slots with wave re-acquire, persistent Priority Mob Pins, Shift+Tab reverse, Ctrl+Tab Elite/Highest-HP snap, and zero idle frame overhead.",
+  "tags": [
+    "combat",
+    "targeting",
+    "tab",
+    "elite",
+    "boss",
+    "focus",
+    "qol"
+  ],
+  "icon": "fa-bullseye",
+  "enabled_by_default": true,
+  "entrypoint": "main.lua",
+  "config_schema": {
+    "mode": {
+      "type": "select",
+      "label": "Targeting Mode",
+      "options": [
+        "elite_highest_hp",
+        "highest_hp",
+        "cone_smart",
+        "left_to_right",
+        "nearest"
+      ],
+      "default": "elite_highest_hp"
+    },
+    "hp_metric": {
+      "type": "select",
+      "label": "HP Ranking Metric",
+      "options": [
+        "current_hp",
+        "max_hp"
+      ],
+      "default": "current_hp"
+    },
+    "tab_always_top_priority": {
+      "type": "bool",
+      "label": "Tab Always Snaps To #1 Priority (No Cycle)",
+      "default": false
+    },
+    "max_range": {
+      "type": "number",
+      "label": "Max Target Range (m)",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "default": 38
+    },
+    "cone_angle_deg": {
+      "type": "number",
+      "label": "Camera Cone Half-Angle (deg)",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "default": 65
+    },
+    "cone_only": {
+      "type": "bool",
+      "label": "Prefer Enemies In Front Of Camera",
+      "default": true
+    },
+    "fallback_360": {
+      "type": "bool",
+      "label": "Fallback To Any In-Range Enemy If Cone Empty",
+      "default": true
+    },
+    "boss_priority": {
+      "type": "bool",
+      "label": "Prioritize Bosses & Elites",
+      "default": true
+    },
+    "assigned_priority": {
+      "type": "bool",
+      "label": "Prioritize Focus & Pinned Mob Types First",
+      "default": true
+    },
+    "reacquire_by_template": {
+      "type": "bool",
+      "label": "Re-Acquire Assigned Slots By Mob Type On New Waves",
+      "default": true
+    },
+    "enable_focus_hotkeys": {
+      "type": "bool",
+      "label": "Enable Alt+F (Assign Focus) & Shift+F (Lock Focus)",
+      "default": true
+    },
+    "include_hittable_objects": {
+      "type": "bool",
+      "label": "Include Hittable Mechanic Objects",
+      "default": true
+    },
+    "keep_hard_lock": {
+      "type": "bool",
+      "label": "Keep Camera/Target Lock Engaged On Switch",
+      "default": true
+    },
+    "cycle_reset_sec": {
+      "type": "number",
+      "label": "Cycle Reset Pause (s)",
+      "min": 0.5,
+      "max": 10.0,
+      "step": 0.5,
+      "default": 2.5
+    },
+    "toast_feedback": {
+      "type": "bool",
+      "label": "Show Target Toast On Switch / Assign",
+      "default": true
+    }
+  }
+}
